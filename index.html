@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FakeShield — AI News Detector</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="wrapper">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        AI-Powered News Verification
+      </div>
+      <h1 class="logo">FakeShield</h1>
+      <p class="tagline">
+        Detect misinformation using machine learning. Paste any news headline or
+        article excerpt and get an instant authenticity analysis.
+      </p>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats-row" id="statsRow" style="display:none;">
+      <div class="stat-card">
+        <div class="stat-icon">🔍</div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">Total Analyzed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🚨</div>
+        <div class="stat-value fake-color" id="statFake">0</div>
+        <div class="stat-label">Fake Detected</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value real-color" id="statReal">0</div>
+        <div class="stat-label">Real Confirmed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-value accent-color" id="statConf">0%</div>
+        <div class="stat-label">Avg Confidence</div>
+      </div>
+    </section>
+
+    <!-- Input card -->
+    <section class="glass card input-card">
+      <div class="card-header">
+        <h2 class="card-title">Paste News Content</h2>
+        <div class="example-buttons">
+          <button class="btn-example btn-fake-ex" id="btnFakeExample">Fake Example</button>
+          <button class="btn-example btn-real-ex" id="btnRealExample">Real Example</button>
+        </div>
+      </div>
+
+      <textarea
+        id="newsInput"
+        class="news-input"
+        rows="6"
+        placeholder="Paste a news headline, article excerpt, or social media post here…&#10;&#10;Tip: Press Ctrl + Enter to analyze instantly"
+      ></textarea>
+
+      <div class="input-footer">
+        <span class="char-count" id="charCount">0 characters · 0 words</span>
+        <button class="btn-analyze" id="btnAnalyze">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9.663 17h4.673M12 3v1m6.364 1.636-.707.707M21 12h-1M4 12H3m3.343-5.657-.707-.707m2.828 9.9a5 5 0 117.072 0l-.347.346a2.667 2.667 0 01-3.772-3.772l.346-.347z"/>
+          </svg>
+          <span id="btnLabel">Analyze News</span>
+        </button>
+      </div>
+
+      <div class="error-box" id="errorBox" style="display:none;"></div>
+    </section>
+
+    <!-- Result card -->
+    <section class="glass card result-card" id="resultCard" style="display:none;">
+      <div class="verdict-row">
+        <div>
+          <div class="section-eyebrow">Verdict</div>
+          <div class="verdict-label" id="verdictLabel">FAKE NEWS</div>
+          <div class="verdict-conf" id="verdictConf">—% confidence</div>
+        </div>
+        <div class="verdict-emoji" id="verdictEmoji">🚨</div>
+      </div>
+
+      <div class="prob-section">
+        <div class="section-title">Probability Breakdown</div>
+        <div class="prob-row">
+          <div class="prob-label">
+            <span>Fake News</span>
+            <span class="fake-color" id="probFakePct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill fake-fill" id="probFakeBar" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="prob-row">
+          <div class="prob-label">
+            <span>Real News</span>
+            <span class="real-color" id="probRealPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill real-fill" id="probRealBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="features-section">
+        <div class="section-title">Text Analysis Signals</div>
+        <div class="feature-grid" id="featureGrid"></div>
+      </div>
+
+      <div class="reasons-section">
+        <div class="section-title">Key Indicators</div>
+        <div id="reasonsList"></div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="glass card history-card" id="historyCard" style="display:none;">
+      <div class="card-header">
+        <h2 class="card-title">Recent Analyses</h2>
+        <span class="history-badge" id="historyCount">0 entries</span>
+      </div>
+      <div id="historyList"></div>
+    </section>
+
+    <footer class="footer">
+      <p>Powered by Python Flask · TF-IDF · Logistic Regression · scikit-learn · NLTK</p>
+      <p>For educational purposes — always verify from multiple trusted sources.</p>
+    </footer>
+
+  </div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
